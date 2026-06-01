@@ -21,19 +21,22 @@ class GameObject {
         Window*         m_window{nullptr};
         Renderer*       m_renderer{nullptr};
 
-        void poll(SDL_Event& event);
-        void handleEvent(SDL_Event& event);
-
     protected:
+        virtual void poll(SDL_Event& event);
+        virtual void handleEvent(SDL_Event& event);
         virtual void gameLogic() = 0;
         virtual void gameEvent(SDL_Event& event) = 0;
 
+        Window*   getWindow()   { return m_window; }
+        Renderer* getRenderer() { return m_renderer; }
+
     public:
-        GameObject() = default;
-        ~GameObject() = default;
+        GameObject() : m_window{ new Window() }, 
+                       m_renderer{ new Renderer() } {}
+        virtual ~GameObject() = default;
         
         void initialize(int index, Uint32 flags);
-        void run();
+        virtual void run();
         void quit();
 };
 
